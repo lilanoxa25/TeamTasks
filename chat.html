@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>TeamFlow — Чат команды</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(180deg, #020617, #0f172a);
+      color: #e5e7eb;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+    }
+
+    header {
+      background: #020617;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header a {
+      color: #38bdf8;
+      text-decoration: none;
+    }
+
+    main {
+      flex: 1;
+      padding: 20px;
+      overflow-y: auto;
+    }
+
+    .msg {
+      background: #020617;
+      padding: 12px 16px;
+      border-radius: 12px;
+      margin-bottom: 10px;
+      max-width: 70%;
+      line-height: 1.4;
+    }
+
+    .me {
+      background: #38bdf8;
+      color: #020617;
+      margin-left: auto;
+    }
+
+    .bot {
+      background: #1e293b;
+    }
+
+    footer {
+      padding: 15px;
+      background: #020617;
+      display: flex;
+      gap: 10px;
+    }
+
+    input {
+      flex: 1;
+      padding: 12px;
+      border-radius: 8px;
+      border: none;
+      font-size: 1rem;
+    }
+
+    button {
+      padding: 12px 20px;
+      border-radius: 8px;
+      border: none;
+      background: #38bdf8;
+      cursor: pointer;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <strong>💬 Чат команды</strong>
+  <a href="index.html">← На главную</a>
+</header>
+
+<main id="chat">
+  <div class="msg bot">👩‍💻 Анна: Привет! Сегодня обсуждаем задачи?</div>
+  <div class="msg bot">👨‍💻 Максим: Я уже начал работу над backend</div>
+  <div class="msg bot">👩‍💻 Ольга: Я подготовлю дизайн</div>
+</main>
+
+<footer>
+  <input id="input" placeholder="Введите сообщение..." autocomplete="off">
+  <button onclick="send()">Отправить</button>
+</footer>
+
+<script>
+  const chat = document.getElementById('chat');
+  const input = document.getElementById('input');
+
+  const replies = [
+    "👩‍💻 Анна: Отличная идея!",
+    "👨‍💻 Максим: Я возьму эту задачу",
+    "👩‍💻 Ольга: Давайте обсудим детали",
+    "👨‍💻 Сергей: Я подключусь позже",
+    "👩‍💻 Анна: Сроки устраивают",
+    "👨‍💻 Максим: Сделаю сегодня"
+  ];
+
+  function send() {
+    const text = input.value.trim();
+    if (!text) return;
+
+    // сообщение пользователя
+    const myMsg = document.createElement('div');
+    myMsg.className = 'msg me';
+    myMsg.textContent = '🧑 Вы: ' + text;
+    chat.appendChild(myMsg);
+
+    input.value = '';
+    chat.scrollTop = chat.scrollHeight;
+
+    // автоответ
+    setTimeout(() => {
+      const reply = document.createElement('div');
+      reply.className = 'msg bot';
+      reply.textContent = replies[Math.floor(Math.random() * replies.length)];
+      chat.appendChild(reply);
+      chat.scrollTop = chat.scrollHeight;
+    }, 800);
+  }
+
+  // отправка по Enter
+  input.addEventListener('keydown', e => {
+    if (e.key === 'Enter') send();
+  });
+</script>
+
+</body>
+</html>
